@@ -108,28 +108,28 @@ main{display:flex;flex-direction:column;gap:18px}
 /* ───── 灯效页 ───── */
 #page-led{grid-template-columns:minmax(0,2fr) minmax(300px,1fr)}
 @media (max-width:1000px){#page-led{grid-template-columns:1fr}}
-.hero{position:relative;overflow:hidden;border-radius:30px;background:linear-gradient(155deg,#e6e6e3 0%,#d4d4d1 100%);padding:24px;min-height:400px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.hero{position:relative;overflow:hidden;border-radius:30px;background:linear-gradient(155deg,#252b27 0%,#151a17 100%);padding:24px;min-height:400px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
 .hero-top{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
 .tag{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--card);font-size:12px;font-weight:600}
 .tag:empty{display:none}
 .tag.draft{background:var(--lime)}
-.hero-top span{font-size:12.5px;color:var(--muted);font-weight:500}
+.hero-top span{font-size:12.5px;color:#c3ccc5;font-weight:500}
 .hero h1{font-size:46px;line-height:1.1;margin:14px 0 6px;font-weight:600;letter-spacing:-1px;position:relative;z-index:2}
-.hero .desc{color:var(--muted);font-size:13.5px;margin:0;position:relative;z-index:2}
+.hero .desc{color:#c3ccc5;font-size:13.5px;margin:0;position:relative;z-index:2}
 .stats{display:flex;flex-direction:column;gap:10px;margin:22px 0 22px;position:relative;z-index:2;width:max-content}
-.stat{display:flex;align-items:center;gap:12px;padding:9px 16px 9px 9px;border-radius:18px;background:rgba(251,251,250,.62);backdrop-filter:blur(10px)}
+.stat{display:flex;align-items:center;gap:12px;padding:9px 16px 9px 9px;border-radius:18px;background:rgba(20,25,22,.72);color:#f2f5f2;backdrop-filter:blur(10px)}
 .stat .icb{width:38px;height:38px;border-radius:12px;background:var(--lime);display:grid;place-items:center}
 .stat small{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
 .stat b{font-size:15px;font-weight:700}
-.kbbody{position:absolute;right:3%;top:20%;width:60%;padding:1.6%;border-radius:18px;background:linear-gradient(160deg,#2a2a2a,#121212);box-shadow:0 40px 60px -20px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06) inset;transform:perspective(1200px) rotateX(22deg) rotateZ(-7deg);z-index:1}
+.kbbody{position:absolute;right:3%;top:20%;width:60%;padding:1.6%;border-radius:18px;background:linear-gradient(160deg,#2a2a2a,#121212);box-shadow:0 40px 60px -20px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06) inset;transform:perspective(1200px) rotateX(var(--rx,22deg)) rotateY(var(--ry,0deg)) rotateZ(-7deg);transform-style:preserve-3d;z-index:1;cursor:grab;touch-action:pan-y}
 .gkb{position:relative;aspect-ratio:18.25/6.25}
 .gkb i{position:absolute}
 .gkb i::before{content:"";position:absolute;inset:6%;border-radius:4px;background:color-mix(in srgb,var(--glow) calc(var(--lvl)*62%),#1d1d1d);box-shadow:0 0 calc(var(--lvl)*14px) color-mix(in srgb,var(--glow) calc(var(--lvl)*70%),transparent),inset 0 -2px 0 rgba(0,0,0,.35);transition:background .3s,box-shadow .3s}
-.hero-bar{margin-top:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 10px 10px 14px;border-radius:22px;background:rgba(251,251,250,.78);backdrop-filter:blur(12px);position:relative;z-index:2}
+.hero-bar{margin-top:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 10px 10px 14px;border-radius:22px;background:rgba(20,25,22,.78);color:#f2f5f2;backdrop-filter:blur(12px);position:relative;z-index:2}
 .dots{display:flex;padding-left:8px}
 .dots i{width:26px;height:26px;border-radius:50%;margin-left:-8px;border:2px solid #fbfbfa}
 .hero-bar .t b{display:block;font-size:13px}
-.hero-bar .t small{color:var(--muted);font-size:11.5px}
+.hero-bar .t small{color:#c3ccc5;font-size:11.5px}
 @media (max-width:640px){
   .hero{min-height:0}
   .hero h1{font-size:36px}
@@ -171,7 +171,7 @@ main{display:flex;flex-direction:column;gap:18px}
 .tabs button small{font-size:11px;font-weight:500;opacity:.65}
 .tabs button i{font-style:normal;font-size:11px;background:var(--lime);color:#111;border-radius:9px;padding:0 6px;font-weight:700}
 .tabs button i:empty{display:none}
-.kbwrap{overflow-x:auto;padding:14px;background:var(--tile);border-radius:22px}
+.kbwrap{overflow-x:auto;padding:14px;border-radius:22px;perspective:1100px;cursor:grab;touch-action:pan-y}
 .kbd{position:relative;aspect-ratio:18.25/6.25;min-width:640px;container-type:inline-size}
 .key{position:absolute;padding:2px;border:0;background:none;text-align:left}
 .key .cap{position:absolute;inset:2px;display:flex;flex-direction:column;justify-content:space-between;padding:5% 7%;border-radius:9px;background:linear-gradient(#ffffff,#f6f6f4);box-shadow:0 1px 0 rgba(0,0,0,.04),0 3px 0 #d9d9d5;overflow:hidden;transition:background .12s,transform .08s,box-shadow .12s}
@@ -281,10 +281,13 @@ dialog .check{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#
 dialog .check input{margin-top:3px}
 dialog .dlg-btns{display:flex;justify-content:flex-end;gap:8px}
 
-/* Белый корпус и матовые кейкапы клавиатуры */
-.kb, .keyboard, .keymap, .key-grid { background:linear-gradient(145deg,#fff,#eceeec)!important; border:1px solid #d9ddda!important; box-shadow:inset 0 2px 5px #fff,0 12px 28px #17211b12!important; }
-.key, .keycap, .kb-key { background:linear-gradient(145deg,#ffffff,#e9ecea)!important; color:#303631!important; border:1px solid #d9ddda!important; box-shadow:0 3px 0 #cdd2ce,0 5px 10px #17211b12!important; }
-.key.sel,.keycap.sel,.kb-key.sel {background:#dcebdc!important}
+/* Оригинальный чёрный корпус клавиатуры и контрастные светлые кейкапы */
+.kbwrap{background:linear-gradient(145deg,#252525,#101010);border:1px solid #343434;box-shadow:inset 0 2px 5px #ffffff12,0 14px 30px #0002}
+.kbd{background:linear-gradient(155deg,#292929,#111);border:1px solid #3b3b3b;border-radius:14px;padding:1.2%;box-shadow:inset 0 2px 5px #ffffff12,0 8px 18px #0005;transform-style:preserve-3d;transition:transform .08s ease-out}
+.key .cap{background:linear-gradient(#fff,#e8e8e6);color:#242424;border:1px solid #d0d0ce}
+.key.sel .cap{background:linear-gradient(#343434,#171717);border-color:#505050}
+.draw-board{background:linear-gradient(155deg,#292929,#111);border:1px solid #3b3b3b}
+.draw-key{background:linear-gradient(#fff,#e8e8e6);border-color:#d0d0ce;color:#242424}
 body[data-theme="dark"]{--bg:#111513;--shell:#1b211e;--card:#242c27;--tile:#303a33;--tile2:#3a453d;--line:#3a453d;--text:#edf3ee;--muted:#aeb9b0;--faint:#7c897f;--ink:#edf3ee;--lime:#b5db75;--lime-soft:#34442d;--lime-ink:#d9efbd;--shadow:0 8px 28px #0005}
 body[data-theme="dark"] .btn.primary,body[data-theme="dark"] nav button.on{background:#edf3ee;color:#18201a}
 body[data-theme="dark"] .kb,body[data-theme="dark"] .keyboard,body[data-theme="dark"] .keymap,body[data-theme="dark"] .key-grid{background:linear-gradient(145deg,#f7f8f7,#dfe4e0)!important}
@@ -305,11 +308,47 @@ body[data-theme="dark"] .kb,body[data-theme="dark"] .keyboard,body[data-theme="d
 @keyframes preview-snake{0%,100%{background:#fff;opacity:.18}50%{background:var(--glow);opacity:1}}
 @keyframes preview-reactive{0%,85%,100%{background:#fff;opacity:.22}45%{background:var(--glow);opacity:1}}
 @keyframes preview-ripple{0%{background:var(--glow);opacity:1}100%{background:#fff;opacity:.2}}
-.draw-board{position:relative;width:min(100%,920px);aspect-ratio:18.25/6.25;margin:18px auto;background:linear-gradient(145deg,#fff,#eceeec);border:1px solid #d9ddda;border-radius:22px;padding:2%;box-shadow:0 16px 35px #0002}
+.draw-board{position:relative;width:min(100%,920px);aspect-ratio:18.25/6.25;margin:18px auto;border-radius:22px;padding:2%;box-shadow:0 16px 35px #0002;transform-style:preserve-3d;cursor:grab;touch-action:pan-y}
 .draw-key{position:absolute;border:1px solid #d9ddda;border-radius:7px;background:#f8faf8;box-shadow:0 3px 0 #cbd1cc,0 5px 10px #0001;color:#28312a;font-size:clamp(7px,1vw,12px);display:grid;place-items:center;user-select:none;touch-action:none}
 .draw-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .draw-tools input[type=color]{width:48px;height:40px;border:0;background:transparent}
-  
+
+/* Responsive Russian labels and dark-theme contrast fixes */
+.btn,.tabs button,nav button,.fx,.seg button,.chip{min-width:0;max-width:100%}
+.btn,.tabs button,nav button{white-space:normal;text-align:center;line-height:1.25;overflow-wrap:anywhere}
+.actions>*{max-width:100%}
+@media(max-width:700px){.app{padding-left:12px;padding-right:12px}.card{padding:16px}.actions{align-items:stretch}.actions .btn{flex:1 1 145px}.effects{grid-template-columns:repeat(auto-fill,minmax(min(100%,125px),1fr))}.fx{padding:11px 10px}nav button{padding:8px 5px;font-size:12px}}
+body[data-theme="dark"] .hint,body[data-theme="dark"] .field label,body[data-theme="dark"] .field label em,body[data-theme="dark"] .preview,body[data-theme="dark"] .preview b,body[data-theme="dark"] .pc,body[data-theme="dark"] .fx .nm,body[data-theme="dark"] .ch p,body[data-theme="dark"] .hero .desc,body[data-theme="dark"] .hero-top span,body[data-theme="dark"] .hero-bar .t small,body[data-theme="dark"] .stat small,body[data-theme="dark"] .tabs button,body[data-theme="dark"] .seg button,body[data-theme="dark"] .card,body[data-theme="dark"] dialog{color:var(--text)}
+body[data-theme="dark"] small{color:var(--muted)}
+body[data-theme="dark"] input,body[data-theme="dark"] select,body[data-theme="dark"] textarea{color:var(--text);background:var(--tile);border-color:var(--line)}
+body[data-theme="dark"] .btn:not(.primary):not(.lime):not(.danger){color:var(--text)}
+body[data-theme="dark"] .fx.sel,body[data-theme="dark"] .tabs button.on,body[data-theme="dark"] .seg button.on{color:#fff}
+/* Contrast for labels and controls that previously kept hard-coded black colors */
+body[data-theme="dark"] :is(.ch h2,.brand h1,.field,.field label,.field label em,.hint,.ends,.hero h1,.hero .desc,.hero-top,.hero-bar,.hero-bar .t b,.stat b,.stat small,.fx,.fx .nm,.tabs button,.seg button,.pc,.preview,.preview b,.logs,summary,dialog p,dialog h3,.cfg-btns,.draw-tools label){color:var(--text)}
+body[data-theme="dark"] :is(.field label,.hint,.ends,.hero .desc,.hero-top span,.hero-bar .t small,.stat small,.fx .no,.pc){color:var(--muted)}
+body[data-theme="dark"] :is(.btn.danger,dialog .check){color:#8f302b}
+/* Preview animation belongs to the illuminated key surface (::before). */
+#heroKb i{background:transparent!important;border:0!important;box-shadow:none!important;opacity:1!important;animation:none!important}
+#heroKb i::before{animation:preview-wave var(--preview-duration,2s) ease-in-out infinite alternate}
+#heroKb[data-preview="static"] i::before{animation:none;background:var(--glow)!important;opacity:var(--lvl)!important}
+#heroKb[data-preview="breath"] i::before{animation-name:preview-breath}
+#heroKb[data-preview="rain"] i::before{animation-name:preview-rain}
+#heroKb[data-preview="twinkle"] i::before{animation-name:preview-twinkle}
+#heroKb[data-preview="snake"] i::before{animation-name:preview-snake}
+#heroKb[data-preview="reactive"] i::before{animation-name:preview-reactive}
+#heroKb[data-preview="ripple"] i::before{animation-name:preview-ripple}
+#heroKb[data-preview="rainbow"] i::before{animation-name:preview-rainbow}
+#heroKb[data-preview="wheel"] i::before{animation-name:preview-wheel}
+#heroKb[data-preview="stream"] i::before{animation-name:preview-stream}
+#heroKb[data-preview="scan"] i::before{animation-name:preview-scan}
+#heroKb[data-preview="waterfall"] i::before{animation-name:preview-waterfall}
+#heroKb[data-preview="blossom"] i::before{animation-name:preview-blossom}
+@keyframes preview-rainbow{0%{filter:hue-rotate(0deg);opacity:.45}100%{filter:hue-rotate(360deg);opacity:1}}
+@keyframes preview-wheel{0%{filter:hue-rotate(0deg);opacity:.35}100%{filter:hue-rotate(-360deg);opacity:1}}
+@keyframes preview-stream{0%{transform:translateX(-18%);opacity:.3}100%{transform:translateX(18%);opacity:1}}
+@keyframes preview-scan{0%,100%{opacity:.2}50%{opacity:1;filter:brightness(1.7)}}
+@keyframes preview-waterfall{0%{opacity:.15;filter:hue-rotate(0deg)}100%{opacity:1;filter:hue-rotate(120deg)}}
+@keyframes preview-blossom{0%,100%{opacity:.25;transform:scale(.92)}50%{opacity:1;transform:scale(1.04)}}
 </style>
 </head>
 <body>
@@ -587,6 +626,7 @@ body[data-theme="dark"] .kb,body[data-theme="dark"] .keyboard,body[data-theme="d
   </form>
 </dialog>
 
+<script type="module" src="view3d.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

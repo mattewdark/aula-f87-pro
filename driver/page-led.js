@@ -157,14 +157,16 @@ function renderHero(v, e, p) {
   const effectId = v?.effect || 1;
   const speed = p?.speed ?? 4;
   const duration = Math.max(.45, 3.8 - speed * .38);
-  const mode = ({1:'static',2:'breath',3:'rainbow',4:'reactive',5:'rain',7:'ripple',8:'twinkle',10:'snake',11:'wave',12:'reactive',13:'sine'})[effectId] || 'wave';
+  // Preview modes follow the protocol UI effect numbers.
+  const mode = ({1:'static',2:'breath',3:'rainbow',4:'reactive',5:'rain',6:'wheel',7:'ripple',8:'twinkle',9:'snake',10:'snake',11:'stream',12:'reactive',13:'wave',14:'scan',15:'wheel',16:'waterfall',17:'blossom',18:'rainbow'})[effectId] || 'wave';
   kb.dataset.preview = mode;
   kb.style.setProperty('--preview-duration', `${duration}s`);
-  for (const k of kb.children) {
+  [...kb.children].forEach((k, index) => {
     k.style.setProperty('--glow', solid || `hsl(${Math.round(k.dataset.x / KB_W * 300)} 95% 58%)`);
-    k.style.setProperty('--key-index', [...kb.children].indexOf(k));
-    k.style.animationDelay = `${([...kb.children].indexOf(k) * (mode === 'rain' ? .055 : .018))}s`;
-  }
+    k.style.setProperty('--key-index', index);
+    k.style.setProperty('--lvl', p ? p.brightness / MAX_LEVEL : .35);
+    k.style.animationDelay = `${index * (mode === 'rain' ? .055 : .018)}s`;
+  });
 
   // 底栏：调色板 7 色
   const dots = $('heroDots');
