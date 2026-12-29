@@ -46,6 +46,7 @@ function render() {
     k.type = 'button';
     k.className = 'draw-key';
     k.textContent = name;
+    k.title = name;
     k.style.left = (x / KB_W * 96 + 2) + '%';
     k.style.top = (y / KB_H * 88 + 5) + '%';
     k.style.width = (w / KB_W * 96) + '%';

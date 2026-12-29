@@ -141,13 +141,28 @@ function renderHero(v, e, p) {
   const c = p && COLORS[p.color];
   $('heroCo').textContent = !p ? '—' : (!e.color && !e.colorful) ? t('w.fixed') : c ? c.v === 7 ? L(c) : t('hero.colorN', { n: c.v }) : String(p.color);
 
-  // 示意键盘只建一次，之后只改颜色
+  // Виртуальная клавиатура: расположение клавиш совпадает с TKL F87 PRO.
   const kb = $('heroKb');
   if (!kb.childElementCount) {
-    for (const [, x, y, w] of LAYOUT) {
+    for (const [name, x, y, w] of LAYOUT) {
       const k = el('i');
+      k.setAttribute('role', 'button');
+      k.setAttribute('tabindex', '0');
+      k.setAttribute('aria-label', name);
+      k.dataset.key = name;
       k.style.cssText = `left:${x / KB_W * 100}%;top:${y / KB_H * 100}%;width:${w / KB_W * 100}%;height:${1 / KB_H * 100}%`;
       k.dataset.x = x + w / 2;
+      k.dataset.y = y + .5;
+      const flash = () => {
+        k.classList.remove('pressed');
+        // Перезапуск CSS-анимации без eval и без пересоздания клавиатуры.
+        void k.offsetWidth;
+        k.classList.add('pressed');
+        clearTimeout(k._flashTimer);
+        k._flashTimer = setTimeout(() => k.classList.remove('pressed'), 720);
+      };
+      k.addEventListener('click', flash);
+      k.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); flash(); } });
       kb.appendChild(k);
     }
   }
@@ -155,18 +170,53 @@ function renderHero(v, e, p) {
   const solid = rainbow ? null : swatchCss(COLORS[p.color] || COLORS[0]);
   kb.style.setProperty('--lvl', p ? p.brightness / MAX_LEVEL : 0.35);
   const effectId = v?.effect || 1;
-  const speed = p?.speed ?? 4;
-  const duration = Math.max(.45, 3.8 - speed * .38);
-  // Preview modes follow the protocol UI effect numbers.
-  const mode = ({1:'static',2:'breath',3:'rainbow',4:'reactive',5:'rain',6:'wheel',7:'ripple',8:'twinkle',9:'snake',10:'snake',11:'stream',12:'reactive',13:'wave',14:'scan',15:'wheel',16:'waterfall',17:'blossom',18:'rainbow'})[effectId] || 'wave';
+  const speed = p?.speed ?? 2;
+  const duration = Math.max(.5, 4.4 - speed * .72);
+  // Соответствие именно поддерживаемым эффектам F87 PRO. 6/9/14/18
+  // намеренно отсутствуют: маска LED_MASK помечает их неподдерживаемыми.
+  const mode = ({1:'static',2:'breath',3:'rainbow',4:'flash',5:'rain',7:'ripple',8:'twinkle',10:'snake',11:'stream',12:'reactive',13:'sine',15:'windmill',16:'waterfall',17:'blossom'})[effectId] || 'static';
   kb.dataset.preview = mode;
   kb.style.setProperty('--preview-duration', `${duration}s`);
   [...kb.children].forEach((k, index) => {
-    k.style.setProperty('--glow', solid || `hsl(${Math.round(k.dataset.x / KB_W * 300)} 95% 58%)`);
+    const x = Number(k.dataset.x), y = Number(k.dataset.y);
+    const hue = Math.round(x / KB_W * 300 + y * 13);
+    k.style.setProperty('--glow', solid || `hsl(${hue} 96% 58%)`);
     k.style.setProperty('--key-index', index);
+    k.style.setProperty('--key-x', x);
+    k.style.setProperty('--key-y', y);
     k.style.setProperty('--lvl', p ? p.brightness / MAX_LEVEL : .35);
-    k.style.animationDelay = `${index * (mode === 'rain' ? .055 : .018)}s`;
+    let delay = 0;
+    const row = Math.round(y);
+    if (mode === 'rain' || mode === 'twinkle') delay = (((index * 17) % 23) / 23) * duration;
+    else if (mode === 'snake') delay = ((x / KB_W) * .72 + (row % 2) * .14) * duration;
+    else if (mode === 'stream') delay = (x / KB_W) * duration * .88;
+    else if (mode === 'waterfall') delay = (y / KB_H) * duration * .9;
+    else if (mode === 'sine') delay = (x / KB_W) * duration;
+    else if (mode === 'ripple' || mode === 'blossom') delay = Math.hypot(x - KB_W * .5, y - KB_H * .5) / Math.hypot(KB_W * .5, KB_H * .5) * duration * .65;
+    else if (mode === 'windmill') delay = ((Math.atan2(y - KB_H / 2, x - KB_W / 2) + Math.PI) / (Math.PI * 2)) * duration;
+    k.style.setProperty('--key-delay', `${delay.toFixed(3)}s`);
+    k.style.setProperty('--key-hue', `${hue}deg`);
   });
+  // Нажатия физической клавиатуры также показывают вспышку в предпросмотре.
+  if (!kb.dataset.keyListener) {
+    kb.dataset.keyListener = '1';
+    const codeToLayout = {
+      Space:'Space', Escape:'Esc', Backspace:'Backspace', Tab:'Tab', CapsLock:'CapsLock',
+      Enter:'Enter', ShiftLeft:'LShift', ShiftRight:'RShift', ControlLeft:'LCtrl', ControlRight:'RCtrl',
+      AltLeft:'LAlt', AltRight:'RAlt', MetaLeft:'LWin', MetaRight:'App', ContextMenu:'App',
+      ArrowUp:'Up', ArrowDown:'Down', ArrowLeft:'Left', ArrowRight:'Right',
+      Insert:'Insert', Home:'Home', PageUp:'PgUp', Delete:'Delete', End:'End', PageDown:'PgDn',
+      PrintScreen:'PrtSc', ScrollLock:'ScrLk', Pause:'Pause', Backquote:'`', Minus:'-', Equal:'=',
+      BracketLeft:'[', BracketRight:']', Backslash:'\\', Semicolon:';', Quote:"'", Comma:',', Period:'.', Slash:'/'
+    };
+    window.addEventListener('keydown', ev => {
+      if (ev.repeat || ev.target.closest?.('input,textarea,select,button,[contenteditable="true"]')) return;
+      const key = codeToLayout[ev.code] || (/^Key[A-Z]$/.test(ev.code) ? ev.code.slice(3) : /^Digit[0-9]$/.test(ev.code) ? ev.code.slice(5) : /^F([1-9]|1[0-2])$/.test(ev.key) ? ev.key : null);
+      if (!key) return;
+      const target = [...kb.children].find(k => k.dataset.key.toLowerCase() === key.toLowerCase());
+      if (target) target.click();
+    });
+  }
 
   // 底栏：调色板 7 色
   const dots = $('heroDots');

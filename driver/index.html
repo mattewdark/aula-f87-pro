@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>F87 PRO 网页驱动</title>
+<title>AULA F87 PRO — Web Driver v4.0.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -171,7 +171,7 @@ main{display:flex;flex-direction:column;gap:18px}
 .tabs button small{font-size:11px;font-weight:500;opacity:.65}
 .tabs button i{font-style:normal;font-size:11px;background:var(--lime);color:#111;border-radius:9px;padding:0 6px;font-weight:700}
 .tabs button i:empty{display:none}
-.kbwrap{overflow-x:auto;padding:14px;border-radius:22px;perspective:1100px;cursor:grab;touch-action:pan-y}
+.kbwrap{overflow-x:auto;padding:14px;border-radius:22px;cursor:default;touch-action:pan-x pan-y}
 .kbd{position:relative;aspect-ratio:18.25/6.25;min-width:640px;container-type:inline-size}
 .key{position:absolute;padding:2px;border:0;background:none;text-align:left}
 .key .cap{position:absolute;inset:2px;display:flex;flex-direction:column;justify-content:space-between;padding:5% 7%;border-radius:9px;background:linear-gradient(#ffffff,#f6f6f4);box-shadow:0 1px 0 rgba(0,0,0,.04),0 3px 0 #d9d9d5;overflow:hidden;transition:background .12s,transform .08s,box-shadow .12s}
@@ -283,7 +283,7 @@ dialog .dlg-btns{display:flex;justify-content:flex-end;gap:8px}
 
 /* Оригинальный чёрный корпус клавиатуры и контрастные светлые кейкапы */
 .kbwrap{background:linear-gradient(145deg,#252525,#101010);border:1px solid #343434;box-shadow:inset 0 2px 5px #ffffff12,0 14px 30px #0002}
-.kbd{background:linear-gradient(155deg,#292929,#111);border:1px solid #3b3b3b;border-radius:14px;padding:1.2%;box-shadow:inset 0 2px 5px #ffffff12,0 8px 18px #0005;transform-style:preserve-3d;transition:transform .08s ease-out}
+.kbd{background:linear-gradient(155deg,#292929,#111);border:1px solid #3b3b3b;border-radius:14px;padding:1.2%;box-shadow:inset 0 2px 5px #ffffff12,0 8px 18px #0005;transform:none;transform-style:flat;transition:none}
 .key .cap{background:linear-gradient(#fff,#e8e8e6);color:#242424;border:1px solid #d0d0ce}
 .key.sel .cap{background:linear-gradient(#343434,#171717);border-color:#505050}
 .draw-board{background:linear-gradient(155deg,#292929,#111);border:1px solid #3b3b3b}
@@ -308,14 +308,14 @@ body[data-theme="dark"] .kb,body[data-theme="dark"] .keyboard,body[data-theme="d
 @keyframes preview-snake{0%,100%{background:#fff;opacity:.18}50%{background:var(--glow);opacity:1}}
 @keyframes preview-reactive{0%,85%,100%{background:#fff;opacity:.22}45%{background:var(--glow);opacity:1}}
 @keyframes preview-ripple{0%{background:var(--glow);opacity:1}100%{background:#fff;opacity:.2}}
-.draw-board{position:relative;width:min(100%,920px);aspect-ratio:18.25/6.25;margin:18px auto;border-radius:22px;padding:2%;box-shadow:0 16px 35px #0002;transform-style:preserve-3d;cursor:grab;touch-action:pan-y}
+.draw-board{position:relative;width:min(100%,920px);aspect-ratio:18.25/6.25;margin:18px auto;border-radius:22px;padding:2%;box-shadow:0 16px 35px #0002;transform:none;transform-style:flat;cursor:default;touch-action:pan-y}
 .draw-key{position:absolute;border:1px solid #d9ddda;border-radius:7px;background:#f8faf8;box-shadow:0 3px 0 #cbd1cc,0 5px 10px #0001;color:#28312a;font-size:clamp(7px,1vw,12px);display:grid;place-items:center;user-select:none;touch-action:none}
 .draw-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .draw-tools input[type=color]{width:48px;height:40px;border:0;background:transparent}
 
 /* Responsive Russian labels and dark-theme contrast fixes */
 .btn,.tabs button,nav button,.fx,.seg button,.chip{min-width:0;max-width:100%}
-.btn,.tabs button,nav button{white-space:normal;text-align:center;line-height:1.25;overflow-wrap:anywhere}
+.btn,.tabs button,nav button{white-space:nowrap;text-align:center;line-height:1.2;overflow-wrap:normal;word-break:normal}
 .actions>*{max-width:100%}
 @media(max-width:700px){.app{padding-left:12px;padding-right:12px}.card{padding:16px}.actions{align-items:stretch}.actions .btn{flex:1 1 145px}.effects{grid-template-columns:repeat(auto-fill,minmax(min(100%,125px),1fr))}.fx{padding:11px 10px}nav button{padding:8px 5px;font-size:12px}}
 body[data-theme="dark"] .hint,body[data-theme="dark"] .field label,body[data-theme="dark"] .field label em,body[data-theme="dark"] .preview,body[data-theme="dark"] .preview b,body[data-theme="dark"] .pc,body[data-theme="dark"] .fx .nm,body[data-theme="dark"] .ch p,body[data-theme="dark"] .hero .desc,body[data-theme="dark"] .hero-top span,body[data-theme="dark"] .hero-bar .t small,body[data-theme="dark"] .stat small,body[data-theme="dark"] .tabs button,body[data-theme="dark"] .seg button,body[data-theme="dark"] .card,body[data-theme="dark"] dialog{color:var(--text)}
@@ -349,6 +349,160 @@ body[data-theme="dark"] :is(.btn.danger,dialog .check){color:#8f302b}
 @keyframes preview-scan{0%,100%{opacity:.2}50%{opacity:1;filter:brightness(1.7)}}
 @keyframes preview-waterfall{0%{opacity:.15;filter:hue-rotate(0deg)}100%{opacity:1;filter:hue-rotate(120deg)}}
 @keyframes preview-blossom{0%,100%{opacity:.25;transform:scale(.92)}50%{opacity:1;transform:scale(1.04)}}
+
+/* ───── Финальная компоновка, контраст и точный интерактивный предпросмотр ───── */
+.app{max-width:1680px;margin:22px auto;padding-left:34px;padding-right:34px}
+#page-led{grid-template-columns:minmax(0,1.85fr) minmax(340px,1fr);column-gap:22px;row-gap:22px}
+.effects{grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px}
+.fx{min-height:84px;padding:14px 16px}
+.hero{min-height:420px}
+.hero h1{max-width:48%;font-size:clamp(34px,3vw,48px)}
+.kbbody{width:64%;right:2%;top:22%;}
+.kbbody.is-rotating{cursor:grabbing}
+.kbwrap{padding:20px;min-height:210px;display:flex;align-items:center}
+.kbd{width:100%;min-width:720px;flex:none}
+.draw-board{width:min(100%,1100px)}
+.logo{background:#151a17!important;color:#fff!important;box-shadow:0 5px 14px #0003}
+.logo svg{stroke:#fff!important;color:#fff!important}
+/* The black keyboard case remains black in both themes; only keycaps are light. */
+.kbwrap,.draw-board{background:linear-gradient(145deg,#292d2a,#101311)!important;border-color:#414843!important}
+.kbd{background:linear-gradient(155deg,#292d2a,#111512)!important;border-color:#414843!important}
+/* Correct selected controls in dark mode: no white-on-white labels. */
+body[data-theme="dark"] .btn.primary,
+body[data-theme="dark"] nav button.on,
+body[data-theme="dark"] .fx.sel,
+body[data-theme="dark"] .tabs button.on,
+body[data-theme="dark"] .seg button.on,
+body[data-theme="dark"] .opt.on,
+body[data-theme="dark"] .cats button.on,
+body[data-theme="dark"] .chip-btn.on{background:#edf3ee!important;color:#172019!important}
+body[data-theme="dark"] .fx.sel .no{color:#566158!important}
+body[data-theme="dark"] .fx.sel .bar{background:#cbd5cc!important}
+body[data-theme="dark"] .fx.sel .badge{background:#b5db75!important;color:#172019!important}
+body[data-theme="dark"] .btn.primary:hover:not(:disabled){background:#dce6dd!important;color:#172019!important}
+body[data-theme="dark"] .btn.danger{background:#492b29!important;color:#ffd8d4!important}
+body[data-theme="dark"] .btn.ghost{color:#edf3ee}
+body[data-theme="dark"] .logo{background:#101512!important;color:#fff!important}
+body[data-theme="dark"] .dark{background:#111512!important;color:#fff!important}
+body[data-theme="dark"] .ke-name .cap1{background:#edf3ee!important;color:#172019!important}
+body[data-theme="dark"] .legend i.s{background:#edf3ee!important;box-shadow:0 0 0 1px #566158!important}
+body[data-theme="dark"] .logo svg{stroke:#fff!important}
+body[data-theme="dark"] .key.sel .cap{background:linear-gradient(#343b36,#171d19)!important;color:#fff!important}
+body[data-theme="dark"] .key.sel b{color:#fff!important}
+body[data-theme="dark"] .key.sel small{color:#c0cbc2!important}
+body[data-theme="dark"] .key.changed b{color:#27331e!important}
+body[data-theme="dark"] .draw-tools .btn:not(.primary){color:#edf3ee}
+/* Per-effect animation families; timing is set per key in page-led.js. */
+#heroKb i{cursor:pointer;outline:none;transform:translateZ(2px)}
+#heroKb i::before{background:var(--glow);opacity:calc(.18 + var(--lvl)*.5);animation:preview-wave var(--preview-duration,2s) ease-in-out infinite;will-change:transform,opacity,filter,background}
+#heroKb[data-preview="static"] i::before{animation:none;background:var(--glow);opacity:var(--lvl)}
+#heroKb[data-preview="breath"] i::before{animation-name:preview-breath}
+#heroKb[data-preview="rainbow"] i::before{animation-name:preview-rainbow}
+#heroKb[data-preview="rain"] i::before{animation-name:preview-rain}
+#heroKb[data-preview="ripple"] i::before{animation-name:preview-ripple-wave}
+#heroKb[data-preview="twinkle"] i::before{animation-name:preview-twinkle}
+#heroKb[data-preview="snake"] i::before{animation-name:preview-snake}
+#heroKb[data-preview="stream"] i::before{animation-name:preview-stream}
+#heroKb[data-preview="reactive"] i::before{animation-name:preview-reactive}
+#heroKb[data-preview="sine"] i::before{animation-name:preview-sine}
+#heroKb[data-preview="windmill"] i::before{animation-name:preview-windmill}
+#heroKb[data-preview="waterfall"] i::before{animation-name:preview-waterfall}
+#heroKb[data-preview="blossom"] i::before{animation-name:preview-blossom}
+#heroKb[data-preview="flash"] i::before{animation:none;background:#252b27;opacity:.25;box-shadow:inset 0 -2px 0 #090c0a}
+#heroKb[data-preview="flash"] i.pressed::before{animation:preview-key-flash .68s cubic-bezier(.12,.7,.2,1) both}
+#heroKb[data-preview="reactive"] i.pressed::before{animation:preview-key-flash .72s ease-out both}
+#heroKb i.pressed::after{content:"";position:absolute;inset:-35%;border:2px solid var(--glow);border-radius:50%;opacity:0;pointer-events:none;animation:preview-ripple-ring .68s ease-out both}
+#heroKb i:focus-visible{outline:2px solid #b5db75;outline-offset:2px;border-radius:5px}
+@keyframes preview-wave{0%,100%{opacity:.25;filter:saturate(.65) brightness(.8)}50%{opacity:1;filter:saturate(1.35) brightness(1.3)}}
+@keyframes preview-breath{0%,100%{opacity:.12;filter:brightness(.65)}50%{opacity:1;filter:brightness(1.55)}}
+@keyframes preview-rainbow{0%{filter:hue-rotate(0deg);opacity:.35}100%{filter:hue-rotate(360deg);opacity:1}}
+@keyframes preview-rain{0%,72%,100%{opacity:.12;filter:brightness(.65)}82%{opacity:1;filter:brightness(1.6)}}
+@keyframes preview-ripple-wave{0%{opacity:1;filter:brightness(1.5);transform:scale(1.02)}100%{opacity:.12;filter:brightness(.7);transform:scale(.94)}}
+@keyframes preview-twinkle{0%,65%,100%{opacity:.1;filter:brightness(.7)}35%{opacity:1;filter:brightness(1.7)}}
+@keyframes preview-snake{0%,100%{opacity:.12;filter:brightness(.7)}45%,60%{opacity:1;filter:brightness(1.6)}}
+@keyframes preview-stream{0%{opacity:.15;filter:hue-rotate(-25deg) brightness(.8)}50%{opacity:1;filter:hue-rotate(35deg) brightness(1.5)}100%{opacity:.2;filter:hue-rotate(90deg) brightness(.8)}}
+@keyframes preview-reactive{0%,100%{opacity:.18;filter:brightness(.8)}50%{opacity:1;filter:brightness(1.7)}}
+@keyframes preview-sine{0%,100%{opacity:.2;filter:brightness(.8)}50%{opacity:1;filter:brightness(1.55)}}
+@keyframes preview-windmill{0%{opacity:.22;filter:hue-rotate(0deg)}50%{opacity:1;filter:hue-rotate(160deg) brightness(1.5)}100%{opacity:.22;filter:hue-rotate(320deg)}}
+@keyframes preview-waterfall{0%{opacity:.12;filter:hue-rotate(0deg)}50%{opacity:1;filter:hue-rotate(80deg) brightness(1.5)}100%{opacity:.12;filter:hue-rotate(160deg)}}
+@keyframes preview-blossom{0%,100%{opacity:.18;transform:scale(.88);filter:brightness(.8)}50%{opacity:1;transform:scale(1.08);filter:brightness(1.5)}}
+@keyframes preview-key-flash{0%{opacity:.12;filter:brightness(.7);box-shadow:0 0 0 0 var(--glow)}18%{opacity:1;filter:brightness(2.1);box-shadow:0 0 22px 7px var(--glow)}55%{opacity:.95;filter:brightness(1.7);box-shadow:0 0 15px 4px var(--glow)}100%{opacity:.18;filter:brightness(.8);box-shadow:0 0 0 0 var(--glow)}}
+@keyframes preview-ripple-ring{0%{transform:scale(.35);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@media(max-width:1100px){.app{margin:0 auto;border-radius:0;padding-left:22px;padding-right:22px}#page-led{grid-template-columns:1fr}.hero h1{max-width:100%}.kbbody{width:64%}}
+@media(max-width:640px){.app{padding-left:12px;padding-right:12px}.kbbody{width:100%;right:0;top:auto}.kbd{min-width:650px}.kbwrap{padding:12px}.effects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* v4.0.0 — wider layout, one-line controls, readable dark mode */
+.app{width:calc(100% - 36px);max-width:1760px;margin:18px auto;padding-left:34px;padding-right:34px}
+.brand-copy{min-width:0}
+.version-pill{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:4px 9px;border-radius:999px;background:#d8ed9a;color:#263319;font:700 10px/1.2 var(--mono);letter-spacing:.04em;white-space:nowrap}
+.btn,.tabs button,nav button,.fx,.seg button,.opt,.cats button,.chip-btn{white-space:nowrap;word-break:normal;overflow-wrap:normal;hyphens:none}
+.btn{flex:0 0 auto;max-width:none;min-height:38px}
+.btn.small{min-height:32px}
+.tabs{max-width:100%;overflow-x:auto;flex-wrap:nowrap}
+.tabs button{flex:0 0 auto}
+nav{max-width:100%;overflow-x:auto;flex-wrap:nowrap}
+nav button{flex:0 0 auto}
+.effects{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.fx{min-width:0;text-align:left}
+.fx .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:normal}
+.seg button{white-space:nowrap;min-width:0;padding-left:5px;padding-right:5px}
+.key b{display:block;white-space:nowrap;word-break:normal;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset;-webkit-box-orient:initial;line-height:1.1;font-size:clamp(8px,.92cqw,12px)}
+.key small{white-space:nowrap;word-break:normal;overflow:hidden;text-overflow:ellipsis}
+.draw-board{width:min(100%,1400px);max-width:1400px;transform:none!important;transform-style:flat!important;cursor:default!important}
+.draw-tools{display:flex;gap:10px;flex-wrap:nowrap;align-items:center;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.draw-tools label{white-space:nowrap;flex:0 0 auto}
+.draw-tools input[type=color]{flex:0 0 48px}
+.draw-tools .btn{flex:0 0 auto}
+.draw-key{white-space:nowrap;word-break:normal;overflow:hidden;text-overflow:ellipsis;padding:0 2px;font-size:clamp(6px,.72vw,10px);line-height:1;transform:none!important}
+.kbwrap{perspective:none!important;cursor:default!important;min-height:220px}
+.kbd{transform:none!important;transform-style:flat!important;transition:none!important;min-width:760px}
+#page-keys .card{min-width:0}
+.logo{background:#111713!important;color:#fff!important;overflow:hidden}
+.logo svg,.logo svg *{stroke:#fff!important;fill:none!important;filter:none!important}
+/* In dark mode every control has a deliberate foreground/background pair. */
+body[data-theme="dark"] .btn:not(.primary):not(.danger):not(.lime),
+body[data-theme="dark"] .tabs button:not(.on),
+body[data-theme="dark"] nav button:not(.on),
+body[data-theme="dark"] .seg button:not(.on),
+body[data-theme="dark"] .fx:not(.sel),
+body[data-theme="dark"] .opt:not(.on),
+body[data-theme="dark"] .cats button:not(.on),
+body[data-theme="dark"] .chip-btn:not(.on){background:var(--tile)!important;color:var(--text)!important}
+body[data-theme="dark"] .btn.primary,
+body[data-theme="dark"] nav button.on,
+body[data-theme="dark"] .tabs button.on,
+body[data-theme="dark"] .seg button.on,
+body[data-theme="dark"] .fx.sel,
+body[data-theme="dark"] .opt.on,
+body[data-theme="dark"] .cats button.on,
+body[data-theme="dark"] .chip-btn.on{background:#e8f0e9!important;color:#172019!important}
+body[data-theme="dark"] .btn.danger{background:#512e2b!important;color:#ffe1dd!important}
+body[data-theme="dark"] .btn.lime{background:#b5db75!important;color:#172019!important}
+body[data-theme="dark"] .fx.sel .no{color:#536057!important}
+body[data-theme="dark"] .fx.sel .nm{color:#172019!important}
+body[data-theme="dark"] .fx.sel .badge{background:#b5db75!important;color:#172019!important}
+body[data-theme="dark"] .logo{background:#0d120f!important}
+body[data-theme="dark"] .version-pill{background:#b5db75;color:#172019}
+/* Keep editing boards flat: 3D drag is intentionally disabled in Keys and Drawing. */
+#page-keys .kbwrap,#page-keys .kbd,#page-draw .draw-board{transform:none!important;perspective:none!important;transform-style:flat!important;cursor:default!important}
+/* Animation delay is applied to the illuminated pseudo-element, not its parent. */
+#heroKb i::before{animation-duration:var(--preview-duration,2s);animation-delay:var(--key-delay,0s);animation-iteration-count:infinite}
+#heroKb[data-preview="reactive"] i::before,#heroKb[data-preview="flash"] i::before{animation:none!important;background:#222a25!important;opacity:.22!important;box-shadow:inset 0 -2px 0 #080b09}
+#heroKb[data-preview="reactive"] i.pressed::before,#heroKb[data-preview="flash"] i.pressed::before{animation:preview-key-flash .68s cubic-bezier(.12,.7,.2,1) both!important;background:var(--glow)!important}
+#heroKb[data-preview="flash"] i.pressed::after,#heroKb[data-preview="reactive"] i.pressed::after{animation:preview-ripple-ring .68s ease-out both}
+#heroKb[data-preview="rain"] i::before{animation-name:preview-rain}
+#heroKb[data-preview="ripple"] i::before{animation-name:preview-ripple-wave}
+#heroKb[data-preview="twinkle"] i::before{animation-name:preview-twinkle}
+#heroKb[data-preview="snake"] i::before{animation-name:preview-snake}
+#heroKb[data-preview="stream"] i::before{animation-name:preview-stream}
+#heroKb[data-preview="sine"] i::before{animation-name:preview-sine}
+#heroKb[data-preview="windmill"] i::before{animation-name:preview-windmill}
+#heroKb[data-preview="waterfall"] i::before{animation-name:preview-waterfall}
+#heroKb[data-preview="blossom"] i::before{animation-name:preview-blossom}
+@media(max-width:860px){.app{width:100%;margin:0;border-radius:0;padding-left:14px;padding-right:14px}.brand{flex-wrap:wrap}.version-pill{font-size:9px}.draw-board{width:100%}}
+@media(max-width:560px){.draw-tools{margin-right:-4px}.app{padding-left:10px;padding-right:10px}.card{padding:15px}.effects{grid-template-columns:repeat(2,minmax(0,1fr))}.fx{padding:11px 10px}.fx .nm{font-size:12px}.btn{font-size:12px;padding-left:12px;padding-right:12px}}
+
 </style>
 </head>
 <body>
@@ -375,7 +529,7 @@ body[data-theme="dark"] :is(.btn.danger,dialog .check){color:#8f302b}
 <header>
   <div class="brand">
     <div class="logo"><svg class="ic"><use href="#i-kb"/></svg></div>
-    <div><h1>AULA F87 PRO</h1><small data-i18n="brand.sub">非官方网页驱动</small></div>
+    <div class="brand-copy"><h1>AULA F87 PRO</h1><small data-i18n="brand.sub">Неофициальный веб-драйвер</small></div><span id="appVersion" class="version-pill" title="Версия сборки">v4.0.0</span>
   </div>
   <nav id="nav">
     <button data-page="led"><svg class="ic"><use href="#i-bulb"/></svg><span data-i18n="nav.led">灯效</span></button>
@@ -406,7 +560,7 @@ body[data-theme="dark"] :is(.btn.danger,dialog .check){color:#8f302b}
         <div class="stat"><span class="icb"><svg class="ic"><use href="#i-gauge"/></svg></span><div><small data-i18n="w.speed">速度</small><b id="heroSp">—</b></div></div>
         <div class="stat"><span class="icb"><svg class="ic"><use href="#i-drop"/></svg></span><div><small data-i18n="w.color">颜色</small><b id="heroCo">—</b></div></div>
       </div>
-      <div class="kbbody" aria-hidden="true"><div id="heroKb" class="gkb"></div></div>
+      <div class="kbbody"><div id="heroKb" class="gkb" aria-label="Интерактивная виртуальная клавиатура"></div></div>
       <div class="hero-bar">
         <div id="heroDots" class="dots"></div>
         <div class="t"><b data-i18n="hero.palette">调色板 7 色</b><small data-i18n="hero.paletteHint">所有灯效共用，在「调色板」卡片里修改</small></div>
