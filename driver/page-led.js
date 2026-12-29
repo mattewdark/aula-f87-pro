@@ -161,7 +161,8 @@ function renderHero(v, e, p) {
         clearTimeout(k._flashTimer);
         k._flashTimer = setTimeout(() => k.classList.remove('pressed'), 720);
       };
-      k.addEventListener('click', flash);
+      k.addEventListener('pointerdown', ev => { if (ev.button === 0 || ev.pointerType !== 'mouse') { ev.preventDefault(); flash(); } });
+      k.addEventListener('click', ev => { ev.preventDefault(); });
       k.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); flash(); } });
       kb.appendChild(k);
     }
@@ -174,7 +175,7 @@ function renderHero(v, e, p) {
   const duration = Math.max(.5, 4.4 - speed * .72);
   // Соответствие именно поддерживаемым эффектам F87 PRO. 6/9/14/18
   // намеренно отсутствуют: маска LED_MASK помечает их неподдерживаемыми.
-  const mode = ({1:'static',2:'breath',3:'rainbow',4:'flash',5:'rain',7:'ripple',8:'twinkle',10:'snake',11:'stream',12:'reactive',13:'sine',15:'windmill',16:'waterfall',17:'blossom'})[effectId] || 'static';
+  const mode = !v ? 'off' : (({1:'static',2:'breath',3:'rainbow',4:'flash',5:'rain',7:'ripple',8:'twinkle',10:'snake',11:'stream',12:'reactive',13:'sine',15:'windmill',16:'waterfall',17:'blossom'})[effectId] || 'static');
   kb.dataset.preview = mode;
   kb.style.setProperty('--preview-duration', `${duration}s`);
   [...kb.children].forEach((k, index) => {

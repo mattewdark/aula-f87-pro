@@ -79,22 +79,25 @@ function updateTools() {
   renderPresets();
 }
 
-// Делегирование pointer-событий на всю клавиатуру: pointer capture остаётся у доски,
-// а elementFromPoint определяет, над какой клавишей сейчас находится курсор.
+// Устойчивое рисование мышью/пером/тачем: отслеживаем указатель на document,
+// поэтому мазок не обрывается при выходе за границы отдельного кейкапа.
 board.addEventListener('pointerdown', e => {
-  if (e.button !== 0 && e.pointerType === 'mouse') return;
   const key = e.target.closest?.('.draw-key');
-  if (!key) return;
-  painting = true; lastPainted = '';
-  board.setPointerCapture?.(e.pointerId);
+  if (!key || !board.contains(key)) return;
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  painting = true;
+  lastPainted = '';
   paint(key.dataset.name);
   e.preventDefault();
 });
-board.addEventListener('pointermove', e => { if (painting) pickAtPoint(e.clientX, e.clientY); });
-const stopPainting = () => { painting = false; lastPainted = ''; };
-board.addEventListener('pointerup', stopPainting);
-board.addEventListener('pointercancel', stopPainting);
-window.addEventListener('pointerup', stopPainting);
+document.addEventListener('pointermove', e => {
+  if (!painting) return;
+  if (e.pointerType === 'mouse' && !(e.buttons & 1)) { stopPainting(); return; }
+  pickAtPoint(e.clientX, e.clientY);
+}, { passive: true });
+function stopPainting() { painting = false; lastPainted = ''; }
+document.addEventListener('pointerup', stopPainting);
+document.addEventListener('pointercancel', stopPainting);
 window.addEventListener('blur', stopPainting);
 
 colorInput.addEventListener('input', () => { active = colorInput.value; eraser = false; updateTools(); });
