@@ -2,7 +2,7 @@
 
 import {
   KEYS, SLOT, OFFICIAL_LOCKED, HID_NAMES, MODS, MOUSE, MEDIA, COMMANDS, LIGHT,
-  encode, decode, getSlot, applyMatrix, copyMatrix, modBit, recordedAction, keyAction,
+  encode, decode, getSlot, applyMatrix, copyMatrix, modBit, recordedAction, keyAction, hidName,
 } from './keycodes.js';
 import { FACTORY_LAYERS } from './factory.js';
 import { LAYOUT, KB_W, KB_H } from './layout.js';
@@ -58,11 +58,21 @@ const fullName = (d, l, name) => inherits(d, l) ? t('ke.inherit', { name: defaul
 // ───────────── 草稿 ─────────────
 function setKey(name, action) {
   const l = layer();
-  if (lockReason(name) || !state.layers[l]) return;
-  const d = { ...state.keyDraft[l] };
-  if (same(encode(action), getSlot(state.layers[l], SLOT[name]))) delete d[name]; else d[name] = action;
-  state.keyDraft[l] = d;
-  render();
+  if (!name || SLOT[name] === undefined) return;
+  if (lockReason(name)) { banner('warn', name === 'FN' ? 'lock.fn' : 'lock.f'); return; }
+  if (!state.layers[l]) { banner('warn', 'keys.reading'); return; }
+  try {
+    const encoded = encode(action);
+    const original = getSlot(state.layers[l], SLOT[name]);
+    const d = { ...state.keyDraft[l] };
+    if (same(encoded, original)) delete d[name];
+    else d[name] = { kind: 'raw', bytes: Array.from(encoded) };
+    state.keyDraft[l] = d;
+    log('info', t('log.keyDraft', { key: name, action: decode(encoded).name, layer: l }));
+    render();
+  } catch (err) {
+    banner('bad', err.message || String(err));
+  }
 }
 const factoryAction = name => ({ kind: 'raw', bytes: [...getSlot(FACTORY_LAYERS[layer()], SLOT[name])] });
 function undoKey(name) {
@@ -231,7 +241,7 @@ function renderEditor(l, m, base, factory) {
       for (const [title, test] of HID_GROUPS) {
         const g = document.createElement('optgroup');
         g.label = t(title);
-        for (const u of codes.filter(test)) g.appendChild(new Option(HID_NAMES[u], String(u)));
+        for (const u of codes.filter(test)) g.appendChild(new Option(hidName(u), String(u)));
         selBox.appendChild(g);
       }
       selBox.onchange = () => { manual.key = Number(selBox.value); render(); };
@@ -312,7 +322,7 @@ export function initKeysPage() {
   for (const b of $('catTabs').children) b.onclick = () => { cat = b.dataset.cat; stopRec(); render(); };
   $('btnMore').onclick = () => { showMore = !showMore; render(); };
   $('recBox').onclick = ev => { ev.stopPropagation(); rec ? stopRec() : startRec(); };
-  $('btnManual').onclick = () => setKey(sel, keyAction(manual.key, manual.mods));
+  $('btnManual').onclick = ev => { ev.stopPropagation(); const action = keyAction(manual.key, manual.mods); if (action) setKey(sel, action); };
   $('btnKeyFactory').onclick = () => setKey(sel, factoryAction(sel));
   $('btnKeyUndo').onclick = () => undoKey(sel);
   $('btnKeyApply').onclick = apply;

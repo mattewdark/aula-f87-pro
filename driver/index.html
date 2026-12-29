@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AULA F87 PRO — Web Driver v4.0.0</title>
+<title>AULA F87 PRO — Web Driver v4.1.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -503,6 +503,34 @@ body[data-theme="dark"] .version-pill{background:#b5db75;color:#172019}
 @media(max-width:860px){.app{width:100%;margin:0;border-radius:0;padding-left:14px;padding-right:14px}.brand{flex-wrap:wrap}.version-pill{font-size:9px}.draw-board{width:100%}}
 @media(max-width:560px){.draw-tools{margin-right:-4px}.app{padding-left:10px;padding-right:10px}.card{padding:15px}.effects{grid-template-columns:repeat(2,minmax(0,1fr))}.fx{padding:11px 10px}.fx .nm{font-size:12px}.btn{font-size:12px;padding-left:12px;padding-right:12px}}
 
+
+/* v4.1.0 — black keycaps, tactile flat keyboard models and continuous drawing */
+#page-keys .kbwrap{background:linear-gradient(145deg,#303632 0%,#171c19 58%,#0d100e 100%)!important;border:1px solid #454e48!important;box-shadow:inset 0 1px 0 #ffffff12,0 18px 36px #0005!important;padding:22px!important}
+#page-keys .kbd{background:linear-gradient(145deg,#242a26,#111512)!important;border:1px solid #424b44;border-radius:16px;padding:1.2%;box-shadow:inset 0 2px 8px #ffffff0b,0 8px 22px #0005}
+#page-keys .key .cap{background:linear-gradient(155deg,#343b36,#202722)!important;border:1px solid #4a554d!important;box-shadow:inset 0 1px 0 #ffffff10,0 3px 0 #090d0a,0 5px 8px #0005!important;color:#f0f5f1!important}
+#page-keys .key small{color:#aab5ad!important}
+#page-keys .key b{color:#f0f5f1!important}
+#page-keys .key:hover:not(:disabled) .cap{background:linear-gradient(155deg,#414b44,#28312b)!important;border-color:#6b786e!important}
+#page-keys .key.sel .cap{background:linear-gradient(155deg,#60734b,#35442f)!important;border-color:#9fbd7b!important;box-shadow:0 3px 0 #1b2518,0 0 0 2px #a8d17a55!important}
+#page-keys .key.sel b,#page-keys .key.sel small{color:#f5ffe9!important}
+#page-keys .key.changed .cap{background:linear-gradient(155deg,#46563b,#293727)!important;border-color:#8da96e!important}
+#page-keys .key.changed b{color:#e3f6cb!important}
+#page-keys .key.pending .cap{background:linear-gradient(155deg,#b9df7b,#86b64b)!important;border-color:#d5f5a4!important}
+#page-keys .key.pending b,#page-keys .key.pending small{color:#14200f!important}
+#page-keys .legend i{background:#2c342e!important;box-shadow:0 0 0 1px #59645b!important}
+#page-draw .draw-board{width:min(100%,1440px);aspect-ratio:18.25/6.25;padding:1.65%;background:linear-gradient(145deg,#303832,#111713)!important;border:1px solid #4a554c!important;box-shadow:inset 0 2px 8px #ffffff0c,0 22px 42px #0007,0 0 0 5px #202822!important;border-radius:24px;touch-action:none;user-select:none}
+#page-draw .draw-key{border:1px solid #4a554e!important;border-radius:8px!important;background:linear-gradient(155deg,#343c36,#202722)!important;color:#eaf0eb!important;box-shadow:inset 0 1px 0 #ffffff14,0 3px 0 #080c09,0 5px 8px #0005!important;font-weight:700;cursor:crosshair;transition:background .08s,border-color .08s,box-shadow .08s}
+#page-draw .draw-key:hover{border-color:#a7c982!important;filter:brightness(1.12)}
+#page-draw .draw-key.painted{color:#111!important;text-shadow:0 1px 0 #ffffff66;border-color:#ffffff66!important;box-shadow:inset 0 1px 0 #ffffff55,0 3px 0 #080c09,0 0 12px color-mix(in srgb,var(--paint) 55%,transparent)!important}
+.draw-tools{flex-wrap:wrap!important;overflow:visible!important;padding:8px 0 14px!important}
+.draw-presets{display:flex;align-items:center;gap:6px;flex:0 1 auto;flex-wrap:wrap}
+.draw-preset{width:25px;height:25px;border-radius:50%;border:2px solid #ffffff80;box-shadow:0 2px 5px #0005;cursor:pointer;padding:0;flex:none}
+.draw-preset.active{outline:2px solid var(--lime);outline-offset:2px;transform:scale(1.08)}
+#drawBrush.active,#drawEraser.active{box-shadow:0 0 0 2px var(--lime),0 4px 12px #0003}
+body[data-theme="dark"] #page-keys .key .cap{color:#f0f5f1!important}
+body[data-theme="dark"] #page-keys .key b{color:#f0f5f1!important}
+@media(max-width:700px){#page-keys .kbwrap{padding:12px!important}#page-keys .kbd{min-width:760px}#page-draw .draw-board{min-width:680px}#page-draw .card{overflow-x:auto}}
+
 </style>
 </head>
 <body>
@@ -529,7 +557,7 @@ body[data-theme="dark"] .version-pill{background:#b5db75;color:#172019}
 <header>
   <div class="brand">
     <div class="logo"><svg class="ic"><use href="#i-kb"/></svg></div>
-    <div class="brand-copy"><h1>AULA F87 PRO</h1><small data-i18n="brand.sub">Неофициальный веб-драйвер</small></div><span id="appVersion" class="version-pill" title="Версия сборки">v4.0.0</span>
+    <div class="brand-copy"><h1>AULA F87 PRO</h1><small data-i18n="brand.sub">Неофициальный веб-драйвер</small></div><span id="appVersion" class="version-pill" title="Версия сборки">v4.1.0</span>
   </div>
   <nav id="nav">
     <button data-page="led"><svg class="ic"><use href="#i-bulb"/></svg><span data-i18n="nav.led">灯效</span></button>
@@ -686,6 +714,7 @@ body[data-theme="dark"] .version-pill{background:#b5db75;color:#172019}
       <div class="draw-tools">
         <label for="drawColor" data-i18n="draw.color">Цвет кисти</label>
         <input id="drawColor" type="color" value="#36a7ff">
+        <div id="drawPresets" class="draw-presets" aria-label="Быстрые цвета"></div>
         <button id="drawBrush" class="btn small primary" data-i18n="draw.brush">Кисть</button>
         <button id="drawEraser" class="btn small" data-i18n="draw.eraser">Ластик</button>
         <button id="drawFill" class="btn small" data-i18n="draw.fill">Залить всё</button>

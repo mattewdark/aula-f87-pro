@@ -54,13 +54,20 @@ export const HID_NAMES = (() => {
     0x4B: 'PgUp', 0x4C: 'Delete', 0x4D: 'End', 0x4E: 'PgDn', 0x4F: 'Right', 0x50: 'Left', 0x51: 'Down',
     0x52: 'Up', 0x53: 'NumLock', 0x54: 'Num /', 0x55: 'Num *', 0x56: 'Num -', 0x57: 'Num +', 0x58: 'Num Enter',
     0x62: 'Num 0', 0x63: 'Num .', 0x64: '\\(ISO)', 0x65: 'App', 0x68: 'F13',
-    0x85: 'Num ,', 0x87: 'Ro', 0x88: 'かな', 0x89: '¥', 0x8A: '変換', 0x8B: '無変換', 0x90: '한/영', 0x91: '한자',
+    0x85: 'Num ,', 0x87: 'Ro', 0x88: 'Kana', 0x89: 'Yen', 0x8A: 'Convert', 0x8B: 'NonConvert', 0x90: 'Lang1', 0x91: 'Lang2',
   });
   for (let i = 0; i < 12; i++) n[0x3A + i] = 'F' + (i + 1);
   for (let i = 0; i < 9; i++) n[0x59 + i] = 'Num ' + (i + 1);
   MODS.forEach((m, i) => { n[0xE0 + i] = m; });
   return n;
 })();
+
+
+export function hidName(code) {
+  const key = `hid.${code}`;
+  const localized = t(key);
+  return localized === key ? (HID_NAMES[code] || `0x${hx(code)}`) : localized;
+}
 
 // 浏览器 KeyboardEvent.code → HID 用法码（按键页“按下要设置的键”录入用）。
 // 只收 HID_NAMES 里有的键；0x32 #(ISO) 没有对应的 code。Win 键、Ctrl+Alt+Del 等浏览器收不到，界面要提供手动选择
@@ -265,7 +272,7 @@ export function decode(c) {
   const tableHit = [...COMMANDS, ...MOUSE, ...LIGHT, ...FN_KEYS].find(e => same(e.bytes, c));
   if (type === 0x00) {
     const mods = MODS.filter((_, i) => a & (1 << i));
-    const keys = [k, b].filter(Boolean).map(v => HID_NAMES[v] || `0x${hx(v)}`);
+    const keys = [k, b].filter(Boolean).map(v => hidName(v));
     const combo = [...mods, ...keys].join('+');
     if (!b && !k) return { kind: 'mods', mods: a, name: combo, ...sure };
     return { kind: 'key', key: k || b, key2: k ? b : 0, mods: a, name: tableHit ? t('kc.combo', { name: L(tableHit), combo }) : combo, ...sure };
